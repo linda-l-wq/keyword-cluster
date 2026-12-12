@@ -1,49 +1,45 @@
-# Keyword-Clustering & Search-Intent-Mapping
+# Keyword-Clustering & Intent-Mapping (Gemini API + Google Colab)
 
-Mit diesem Tool sortierst du große Keyword-Listen automatisch in thematisch passende Gruppen (Cluster) – komplett ohne Programmierkenntnisse über ein einfaches Eingabefenster. Am Ende erhältst du eine fertige, sortierte **Excel-Tabelle** zum Herunterladen.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/linda-l-wq/keyword-cluster/blob/main/Keyword_Cluster.ipynb)
 
-Das Besondere: Das Tool kombiniert ein modernes KI-Sprachmodell (`multilingual-e5-base`) mit einer deutschen **SEO-Wortstamm-Logik**. Dadurch werden echte Synonyme (z. B. *Arzt* & *Ärzte*) gebündelt, während eigenständige Nischen (z. B. *Zahnarzt* vs. *Arzt* oder *Laufschuhe* vs. *Kinderschuhe*) sauber für eigene Landingpages getrennt bleiben.
+Ein interaktives Tool für **Google Colab**, das Keyword-Listen mithilfe der **Gemini API (`gemini-3.5-flash-lite`)** nach echter SEO-Logik in saubere Themen- oder Landingpage-Cluster gruppiert, die Suchintention bestimmt und das Ergebnis als fertige **Excel-Datei (`.xlsx`)** exportiert.
 
-## Was das Tool für dich übernimmt
+## Was das Tool kann
 
-* **Einfaches Bedienfeld:** Kein Suchen oder Ändern im Code nötig. Kopiere deine Keywords (mit oder ohne Suchvolumen) einfach direkt in das Textfeld.
-* **Zwei praxisnahe Ziel-Modi:** Wähle per Dropdown zwischen einer strengen Trennung für **einzelne Landingpages** oder einer breiteren Gruppierung für **Themen- & Blog-Kategorien**.
-* **Fokus-Schärfung (Grundthema-Filter):** Wenn fast jedes Keyword dasselbe Hauptwort enthält (z. B. *SEO*, *Versicherung* oder *Schuhe*), kannst du dieses Grundrauschen beim Vergleichen ausblenden lassen – die KI trennt die Unterthemen dadurch noch präziser.
-* **Automatisches Aufräumen:** Doppelte Keywords werden entfernt (das höchste Suchvolumen bleibt erhalten) und Zahlenformate wie `1.2k` oder `10-50` werden automatisch in saubere Zahlen umgerechnet.
-* **Stoppwort-Filter:** Unerwünschte Begriffe (z. B. *kostenlos*, *jobs*, *praktikum*) lassen sich vorab mit einem Klick ausschließen.
-* **Suchintention erkennen:** Jedem Keyword wird automatisch eine wahrscheinliche Suchabsicht zugeordnet (*Informational*, *Commercial*, *Transactional* oder *Navigational*).
+- **Einfache Bedienung ohne Code-Kenntnisse:** Nach dem Start öffnet sich direkt im Notebook ein übersichtliches Eingabefenster für deine Keywords.
+- **Zwei klare SEO-Modi per Auswahlmenü:**
+  - **Einzelne Landingpages (Strikt):** Gruppiert nur Keywords zusammen, die auf derselben URL ranken sollten (z. B. Singular/Plural, Wortstellung, echte Synonyme) und trennt verschiedene Branchen, Produkte oder Systeme sauber voneinander.
+  - **Themen- & Blog-Kategorien (Breiter):** Fasst verwandte Unterthemen zu größeren Content-Hubs oder Rubriken zusammen.
+- **Automatische Suchintention:** Ordnet jedem Cluster eine Suchintention zu (*Informational*, *Commercial*, *Transactional* oder *Navigational*).
+- **Automatisches Aufräumen:** Entfernt doppelte Keywords (behält das höchste Suchvolumen), bereinigt Zahlenformate (z. B. `1.2k` oder `10-50`) und filtert auf Wunsch Stoppwörter heraus.
+- **Sicheres API-Key-Handling:** Erkennt hinterlegte **Colab Secrets** (`GEMINI_API_KEY`, `GOOGLE_API_KEY` oder `API_KEY`) automatisch und bietet für Dritte ein maskiertes Passwort-Feld für den eigenen Schlüssel.
 
-## So nutzt du es (Schritt für Schritt)
+## Schnellstart in Google Colab
 
-1. Öffne das Skript in **Google Colab** (du benötigst nur ein kostenloses Google-Konto).
-2. Klicke oben links neben der Code-Zelle auf den **Play-Button (Ausführen)**.
-3. Kurz warten: Unter dem Code öffnet sich automatisch das **Eingabefenster**.
-4. Fülle die Felder nach Bedarf aus:
-   * **Dateiname:** Name deiner späteren Excel-Datei.
-   * **Ziel-Modus:** *Einzelne Landingpages (Strikt)* für konkrete Unterseiten-Planung oder *Themen- & Blog-Kategorien (Breiter)* für grobe Oberthemen.
-   * **Grundthema *(optional, empfohlen)*:** Kommagetrennte Hauptwörter eintragen, die in fast jedem deiner Keywords stecken (z. B. `seo, suchmaschinenoptimierung`).
-   * **Stoppwörter *(optional)*:** Begriffe kommagetrennt eintragen, die komplett aussortiert werden sollen.
-   * **Keywords:** Deine Liste hineinkopieren – z. B. direkt aus Excel, Google Sheets oder deinem SEO-Tool (ein Keyword pro Zeile, optional mit Suchvolumen dahinter).
-5. Klicke auf den grünen Button **„Clustering starten & Excel laden“**.
+1. Klicke oben auf den Button **„Open in Colab“**.
+2. Führe die Code-Zelle über den **Play-Button** aus (die benötigten Pakete werden automatisch installiert).
+3. Gib im erscheinenden Bedienfeld deinen **Gemini API-Key** ein *(falls du ihn nicht bereits in deinen Colab Secrets unter dem Schlüssel-Symbol hinterlegt und für das Notebook freigegeben hast)*.
+4. Wähle **Dateiname**, **Ziel-Modus** und optional **Stoppwörter**.
+5. Kopiere deine Keywords in das Textfeld – einfach 1 Keyword pro Zeile, optional mit Suchvolumen dahinter (direkt aus Excel, Google Sheets oder SEO-Tools wie Sistrix, Ahrefs, Semrush).
+6. Klicke auf **„🚀 Clustering mit Gemini starten“**.
 
-Sobald die Berechnung fertig ist, lädt dein Browser die fertige `.xlsx`-Datei automatisch herunter und zeigt eine Vorschau der Tabelle direkt im Notebook an.
+Nach wenigen Sekunden erscheint eine Vorschau der Tabelle und der Download der `.xlsx`-Datei startet automatisch.
 
 ## Aufbau der fertigen Excel-Tabelle
 
-Die Ergebnisse sind automatisch nach dem gesamten Suchvolumen-Potenzial der Gruppen absteigend sortiert:
-
-| Spalte | Bedeutung |
+| Spalte | Beschreibung |
 | :--- | :--- |
-| **Cluster_ID** | Nummer der zusammengehörigen Keyword-Gruppe |
-| **Cluster_Name** | Haupt-Thema der Gruppe (automatisch benannt nach dem stärksten Keyword) |
-| **Suchintention** | Geschätzte Absicht hinter der Suche (informieren, vergleichen, kaufen, navigieren) |
-| **Keyword** | Der ursprüngliche Suchbegriff |
-| **Fokus_Begriff** | Der bereinigte Kernbegriff, den die KI zur Trennung genutzt hat |
-| **Suchvolumen** | Monatliche Suchanfragen des einzelnen Keywords |
-| **Cluster_Total_Vol** | Aufsummiertes Gesamtsuchvolumen der kompletten Gruppe (hilft bei der Priorisierung) |
+| **Cluster_ID** | Fortlaufende Nummer der Gruppe (sortiert nach höchstem Gesamtsuchvolumen) |
+| **Cluster_Name** | Haupt-Keyword des Clusters (höchstes Suchvolumen in der Gruppe) |
+| **Suchintention** | `Informational`, `Commercial`, `Transactional` oder `Navigational` |
+| **Keyword** | Der exakt übernommene Suchbegriff |
+| **Suchvolumen** | Bereinigtes monatliches Suchvolumen als Zahl |
 
-## Gut zu wissen
+## Voraussetzungen
 
-* **Schneller Modus-Wechsel:** Du kannst jederzeit zwischen *Landingpages* und *Themen-Kategorien* wechseln oder Stoppwörter ergänzen und erneut auf den Start-Button klicken – der Code muss dafür nicht neu gestartet werden.
-* **Erster Durchlauf:** Beim allerersten Klick auf Start lädt Google Colab einmalig das KI-Sprachmodell im Hintergrund herunter (dauert ca. 15–30 Sekunden). Jeder weitere Durchlauf danach ist in wenigen Sekunden fertig.
-* **Verwendete Pakete:** `sentence-transformers`, `scikit-learn`, `pandas`, `numpy`, `openpyxl` und `ipywidgets` (werden beim Start automatisch in Colab installiert).
+- Ein **Google-Konto** für Google Colab
+- Ein eigener **Gemini API-Key** (kostenlos erstellbar über [Google AI Studio](https://aistudio.google.com/))
+
+## Hinweis zum Datenschutz & Teilen
+
+Wenn du das Notebook selbst bearbeitest und auf GitHub speicherst, lösche vor dem Speichern über **Edit → Clear all outputs** alle Ausgaben, damit keine privaten Eingaben oder API-Keys im Notebook-Zustand gespeichert werden.
