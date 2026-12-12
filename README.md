@@ -1,6 +1,6 @@
 # keyword-cluster
 Schnelle Unterstützung zum clustern einer Keyword-Liste
-# Semantisches Keyword-Clustering & Search-Intent-Mapping (Google Colab)
+# Keyword-Clustering & Search-Intent-Mapping
 
 Ein Python-Skript für **Google Colab**, das Keyword-Listen inklusive Suchvolumen bereinigt, dedupliciert, per Sentence-Transformer (`paraphrase-multilingual-MiniLM-L12-v2`) und agglomerativem Clustering (`AgglomerativeClustering`) in thematische Gruppen clustert, Suchintentionen zuweist und das Ergebnis als **Excel-Datei (`.xlsx`)** exportiert sowie herunterlädt.
 
