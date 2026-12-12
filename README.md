@@ -1,4 +1,4 @@
-# KI Keyword-Clustering Tool (Google Colab)
+# Keyword-Clustering Tool (Google Colab)
 
 Mit diesem Tool sortierst du große Keyword-Listen automatisch in thematisch passende Gruppen (Cluster) – komplett ohne Programmierkenntnisse über ein einfaches Eingabefenster. Am Ende erhältst du eine fertige **Excel-Tabelle** zum Herunterladen.
 
