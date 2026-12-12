@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/linda-l-wq/keyword-cluster/blob/main/Keyword_Cluster.ipynb)
 
-Ein interaktives Tool für **Google Colab**, das Keyword-Listen mithilfe der **Gemini API (`gemini-3.5-flash-lite`)** nach echter SEO-Logik in saubere Themen- oder Landingpage-Cluster gruppiert, die Suchintention bestimmt und das Ergebnis als fertige **Excel-Datei (`.xlsx`)** exportiert.
+Ein interaktives Tool für **Google Colab**, das Keyword-Listen mithilfe der **Gemini API (`gemini-3.5-flash-lite`)** nach SEO-Logik in Themen- oder Landingpage-Cluster gruppiert, die Suchintention bestimmt und das Ergebnis als fertige **Excel-Datei (`.xlsx`)** exportiert.
 
 ## Was das Tool kann
 
