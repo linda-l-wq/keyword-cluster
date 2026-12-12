@@ -1,4 +1,4 @@
-# KI Keyword-Clustering & Intent-Mapping (Google Colab)
+# Keyword-Clustering & Search-Intent-Mapping
 
 Mit diesem Tool sortierst du große Keyword-Listen automatisch in thematisch passende Gruppen (Cluster) – komplett ohne Programmierkenntnisse über ein einfaches Eingabefenster. Am Ende erhältst du eine fertige, sortierte **Excel-Tabelle** zum Herunterladen.
 
