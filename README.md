@@ -1,30 +1,39 @@
-# keyword-cluster
-Schnelle Unterstützung zum clustern einer Keyword-Liste
-# Keyword-Clustering & Search-Intent-Mapping
+# Keyword-Cluster & Suchintention automatisch erstellen (Google Colab)
 
-Ein Python-Skript für **Google Colab**, das Keyword-Listen inklusive Suchvolumen bereinigt, dedupliciert, per Sentence-Transformer (`paraphrase-multilingual-MiniLM-L12-v2`) und agglomerativem Clustering (`AgglomerativeClustering`) in thematische Gruppen clustert, Suchintentionen zuweist und das Ergebnis als **Excel-Datei (`.xlsx`)** exportiert sowie herunterlädt.
+Dieses Skript für **Google Colab** nimmt eine Liste von Suchbegriffen (Keywords) samt Suchvolumen entgegen, sortiert doppelte Einträge aus, gruppiert ähnliche Keywords mithilfe von KI in thematische Themenblöcke (Cluster), ordnet eine Suchintention zu und erstellt eine fertige **Excel-Tabelle (`.xlsx`)** zum Herunterladen.
 
-## Features
+## Was das Skript macht
 
-- **Flexible Eingabe & Suchvolumen-Bereinigung:** Liest tab-, semikolon- oder kommaseparierte `Keyword + Volumen`-Zeilen aus `ROHDATEN` ein, normalisiert Bereiche (z. B. `10-50`) sowie `k`/`m`-Angaben (z. B. `1.2k`) und behält bei Duplikaten das höchste Suchvolumen.
-- **Optionale Filter-Logik:** Unterstützt eine `STOPPWÖRTER`-Liste in `ist_3mag_relevant()`, um unerwünschte Begriffe vor dem Clustering auszuschließen.
-- **Semantisches KI-Clustering:** Erzeugt Embeddings mit `SentenceTransformer("paraphrase-multilingual-MiniLM-L12-v2")` und gruppiert Keywords mittels `AgglomerativeClustering` (`distance_threshold=1.5`, `linkage="ward"`).
-- **Automatische Cluster-Benennung & Sortierung:** Sortiert Cluster nach Gesamtsuchvolumen (`Cluster_Total_Vol`) absteigend und wählt pro Cluster ein eindeutiges Leit-Keyword als `Cluster_Name`.
-- **Search-Intent-Zuordnung:** Klassifiziert anhand von Signalwörtern in `Transactional`, `Commercial`, `Navigational` oder `Informational`.
-- **Excel-Export & Colab-Download:** Speichert die Ergebnisse unter `Keyword_Cluster_3mag_Zittau.xlsx`, triggert `google.colab.files.download()` und zeigt die Tabelle direkt im Notebook an.
+- **Daten einlesen & aufräumen:** Liest Keywords und Suchvolumen aus dem Textblock `ROHDATEN` ein, wandelt Angaben wie `10-50` oder `1.2k` in Zahlen um und entfernt doppelte Keywords (wobei das höchste Suchvolumen erhalten bleibt).
+- **Unerwünschte Begriffe filtern:** Über `STOPPWÖRTER` lassen sich bestimmte Wörter vorab ausschließen, die nicht zum Projekt passen.
+- **Themen-Cluster mit KI bilden:** Das Skript nutzt ein Sprachmodell (`paraphrase-multilingual-MiniLM-L12-v2`), um die Bedeutung von Keywords zu vergleichen und verwandte Suchbegriffe automatisch in Gruppen zusammenzufassen.
+- **Suchintention erkennen:** Anhand bestimmter Signalwörter ordnet das Skript jedem Cluster eine Suchintention zu (`Transactional`, `Commercial`, `Navigational` oder `Informational`) – also grob gesagt: *Will jemand kaufen/buchen, vergleichen/preise prüfen, eine bestimmte Seite/einen Ort finden oder sich einfach informieren?*
+- **Excel-Datei erstellen & herunterladen:** Am Ende entsteht eine Excel-Datei (`Keyword_Cluster_3mag_Zittau.xlsx`), die automatisch heruntergeladen und direkt unter dem Code angezeigt wird.
 
 ## Voraussetzungen
 
-- **Google Colab** (empfohlen wegen `google.colab.drive` / `google.colab.files` und Modell-Embeddings)
-- Installierte Pakete:
-  - `sentence-transformers`
-  - `pandas`
-  - `scikit-learn`
-  - `openpyxl`
+- Ein **Google-Konto** (für **Google Colab**).
+- Die benötigten Python-Pakete (`sentence-transformers`, `pandas`, `scikit-learn`, `openpyxl`) werden beim Ausführen automatisch installiert.
 
-## Schnellstart in Google Colab
+## So startest du das Skript
 
-1. Code in ein **Google Colab Notebook** einfügen.
-2. Abhängigkeiten installieren (im Code bereits enthalten):
-   ```bash
-   !pip install sentence-transformers pandas scikit-learn openpyxl -q
+1. Öffne ein neues **Google Colab Notebook** und füge den Code ein.
+2. Trage deine eigenen Keywords und Suchvolumen im Bereich **`ROHDATEN`** ein (z. B. ein Keyword und dahinter durch Tabulator, Semikolon oder Komma getrennt das Suchvolumen).
+3. Passe bei Bedarf die Signalwörter in `bestimme_suchintention()` oder deine `STOPPWÖRTER` an dein Thema an.
+4. Klicke auf **Ausführen (Play-Button)** und warte, bis der Durchlauf fertig ist. Danach startet der Download der Excel-Datei.
+
+## Was in der Excel-Tabelle steht
+
+Die exportierte Datei enthält diese Spalten:
+
+- `Cluster_ID`: Nummer der jeweiligen Keyword-Gruppe
+- `Cluster_Name`: Haupt-Keyword, das für den Namen der Gruppe ausgewählt wurde
+- `Suchintention`: Vermutete Suchabsicht (`Transactional`, `Commercial`, `Navigational`, `Informational`)
+- `Keyword`: Der einzelne Suchbegriff
+- `Suchvolumen`: Das bereinigte Suchvolumen als Zahl
+
+## Gut zu wissen
+
+- **Signalwörter an dein Thema anpassen:** Im Beispiel-Code stehen bei der Suchintention teilweise Wörter aus dem Reise-/Lokal-Bereich (wie *Hotel*, *Ticket*, *Webcam*). Wenn du das Skript für ein anderes Thema nutzt, lohnt es sich, die Wortlisten kurz durchzusehen und anzupassen.
+- **Feinheit der Gruppen (`distance_threshold`):** Mit dem Wert `distance_threshold=1.5` kannst du steuern, ob eher viele kleine oder eher weniger, dafür größere Themen-Gruppen entstehen (kleinerer Wert = feiner, größerer Wert = gröber).
+- **Erster Start dauert etwas länger:** Beim ersten Lauf muss das KI-Modell einmalig geladen werden; danach läuft das Skript schneller.
